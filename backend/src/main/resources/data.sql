@@ -1,0 +1,83 @@
+INSERT IGNORE INTO users (id, name, email, password, role, created_at) VALUES
+(1, 'System Admin', 'admin@pharmacy.com', '$2a$10$ELSZHZtKn0SnjWYLbXGxferoWs0ez9EwpbZL8iV4dqhBUnq/ok0WC', 'ADMIN', NOW()),
+(2, 'Store Pharmacist', 'pharmacist@pharmacy.com', '$2a$10$ELSZHZtKn0SnjWYLbXGxferoWs0ez9EwpbZL8iV4dqhBUnq/ok0WC', 'PHARMACIST', NOW());
+
+UPDATE users
+SET password = '$2a$10$ELSZHZtKn0SnjWYLbXGxferoWs0ez9EwpbZL8iV4dqhBUnq/ok0WC'
+WHERE email IN ('admin@pharmacy.com', 'pharmacist@pharmacy.com');
+
+INSERT IGNORE INTO categories (id, category_name, description) VALUES
+(1, 'Analgesics', 'Pain relief medicines'),
+(2, 'Antibiotics', 'Medicines used to treat bacterial infections'),
+(3, 'Antipyretics', 'Medicines used to reduce fever'),
+(4, 'Antacids', 'Medicines for acidity and indigestion'),
+(5, 'Antihistamines', 'Allergy relief medicines'),
+(6, 'Vitamins', 'Vitamin and mineral supplements'),
+(7, 'Diabetes Care', 'Medicines and supplies for diabetes management'),
+(8, 'Cardiac Care', 'Heart and blood pressure medicines'),
+(9, 'Respiratory', 'Medicines for cough, cold, and breathing support'),
+(10, 'Dermatology', 'Skin care and topical medicines');
+
+INSERT IGNORE INTO suppliers (id, supplier_name, phone, email, address) VALUES
+(1, 'Apollo Pharma Distributors', '+91 9876543201', 'apollo.distributors@example.com', 'MG Road, Bengaluru'),
+(2, 'HealthPlus Wholesale', '+91 9876543202', 'healthplus@example.com', 'Andheri East, Mumbai'),
+(3, 'Medico Supply Co', '+91 9876543203', 'medico.supply@example.com', 'Anna Salai, Chennai'),
+(4, 'CareWell Agencies', '+91 9876543204', 'carewell@example.com', 'Park Street, Kolkata'),
+(5, 'Prime Cure Traders', '+91 9876543205', 'primecure@example.com', 'Banjara Hills, Hyderabad'),
+(6, 'LifeLine Pharma', '+91 9876543206', 'lifeline@example.com', 'Civil Lines, Delhi'),
+(7, 'Nova Med Suppliers', '+91 9876543207', 'nova.med@example.com', 'Camp Area, Pune'),
+(8, 'Wellness Depot', '+91 9876543208', 'wellness.depot@example.com', 'C Scheme, Jaipur'),
+(9, 'TrustCare Medicals', '+91 9876543209', 'trustcare@example.com', 'Hazratganj, Lucknow'),
+(10, 'Zenith Drug House', '+91 9876543210', 'zenith.drugs@example.com', 'Sector 17, Chandigarh');
+
+INSERT IGNORE INTO medicines (id, medicine_name, category_id, supplier_id, manufacturer, batch_number, price, quantity, expiry_date, description) VALUES
+(1, 'Paracetamol 500mg', 3, 1, 'Cipla', 'BATCH-001', 18.50, 120, '2027-05-30', 'Fever and mild pain relief'),
+(2, 'Ibuprofen 400mg', 1, 2, 'Sun Pharma', 'BATCH-002', 42.00, 85, '2027-02-15', 'Pain and inflammation relief'),
+(3, 'Amoxicillin 500mg', 2, 3, 'Dr Reddy Labs', 'BATCH-003', 96.00, 70, '2026-12-20', 'Broad spectrum antibiotic'),
+(4, 'Azithromycin 500mg', 2, 4, 'Alkem', 'BATCH-004', 118.00, 60, '2027-03-10', 'Macrolide antibiotic'),
+(5, 'Cetirizine 10mg', 5, 5, 'Glenmark', 'BATCH-005', 22.00, 140, '2028-01-12', 'Allergy relief tablet'),
+(6, 'Pantoprazole 40mg', 4, 6, 'Torrent', 'BATCH-006', 54.00, 110, '2027-07-18', 'Acidity relief'),
+(7, 'Vitamin D3 60000 IU', 6, 7, 'Mankind', 'BATCH-007', 145.00, 75, '2028-04-24', 'Vitamin D supplement'),
+(8, 'Metformin 500mg', 7, 8, 'USV', 'BATCH-008', 36.00, 200, '2027-11-05', 'Diabetes management tablet'),
+(9, 'Amlodipine 5mg', 8, 9, 'Lupin', 'BATCH-009', 28.00, 160, '2027-08-14', 'Blood pressure medicine'),
+(10, 'Salbutamol Inhaler', 9, 10, 'Cipla', 'BATCH-010', 220.00, 45, '2027-09-09', 'Bronchodilator inhaler'),
+(11, 'Diclofenac Gel', 1, 1, 'Novartis', 'BATCH-011', 88.00, 50, '2027-01-11', 'Topical pain relief gel'),
+(12, 'Cefixime 200mg', 2, 2, 'Cipla', 'BATCH-012', 132.00, 48, '2026-10-10', 'Cephalosporin antibiotic'),
+(13, 'Dolo 650mg', 3, 3, 'Micro Labs', 'BATCH-013', 32.00, 180, '2027-12-01', 'Fever relief tablet'),
+(14, 'Digene Gel', 4, 4, 'Abbott', 'BATCH-014', 125.00, 65, '2028-06-20', 'Antacid oral gel'),
+(15, 'Levocetirizine 5mg', 5, 5, 'Hetero', 'BATCH-015', 35.00, 95, '2027-05-21', 'Allergy symptom relief'),
+(16, 'B Complex Capsules', 6, 6, 'Pfizer', 'BATCH-016', 76.00, 90, '2028-02-17', 'B-complex vitamin supplement'),
+(17, 'Glimepiride 1mg', 7, 7, 'Sanofi', 'BATCH-017', 58.00, 115, '2027-04-12', 'Diabetes control tablet'),
+(18, 'Telmisartan 40mg', 8, 8, 'Glenmark', 'BATCH-018', 84.00, 100, '2027-10-30', 'Hypertension tablet'),
+(19, 'Montelukast 10mg', 9, 9, 'Lupin', 'BATCH-019', 92.00, 80, '2027-06-19', 'Asthma and allergy support'),
+(20, 'Clotrimazole Cream', 10, 10, 'Bayer', 'BATCH-020', 64.00, 58, '2027-03-25', 'Antifungal skin cream'),
+(21, 'Naproxen 250mg', 1, 1, 'Intas', 'BATCH-021', 52.00, 55, '2027-07-07', 'Pain relief tablet'),
+(22, 'Doxycycline 100mg', 2, 2, 'Zydus', 'BATCH-022', 104.00, 38, '2026-11-16', 'Antibiotic capsule'),
+(23, 'Calpol 500mg', 3, 3, 'GSK', 'BATCH-023', 24.00, 130, '2028-03-01', 'Fever and pain medicine'),
+(24, 'Omeprazole 20mg', 4, 4, 'Cadila', 'BATCH-024', 46.00, 105, '2027-09-18', 'Acidity medicine'),
+(25, 'Fexofenadine 120mg', 5, 5, 'Sanofi', 'BATCH-025', 128.00, 74, '2027-12-22', 'Non-drowsy allergy relief'),
+(26, 'Vitamin C 500mg', 6, 6, 'Himalaya', 'BATCH-026', 65.00, 150, '2028-05-08', 'Immunity supplement'),
+(27, 'Insulin Glargine', 7, 7, 'Novo Nordisk', 'BATCH-027', 780.00, 24, '2027-01-30', 'Long acting insulin'),
+(28, 'Atorvastatin 10mg', 8, 8, 'Sun Pharma', 'BATCH-028', 62.00, 125, '2027-08-02', 'Cholesterol management'),
+(29, 'Ambroxol Syrup', 9, 9, 'Cipla', 'BATCH-029', 78.00, 64, '2027-06-28', 'Cough syrup'),
+(30, 'Mupirocin Ointment', 10, 10, 'GSK', 'BATCH-030', 142.00, 42, '2027-05-05', 'Topical antibiotic ointment'),
+(31, 'Aspirin 75mg', 8, 1, 'Bayer', 'BATCH-031', 34.00, 170, '2027-11-11', 'Antiplatelet tablet'),
+(32, 'Rabeprazole 20mg', 4, 2, 'Torrent', 'BATCH-032', 88.00, 98, '2027-02-06', 'Acid reflux treatment'),
+(33, 'Loratadine 10mg', 5, 3, 'Cipla', 'BATCH-033', 48.00, 87, '2028-01-01', 'Allergy relief'),
+(34, 'Zinc Tablets', 6, 4, 'Mankind', 'BATCH-034', 58.00, 102, '2028-06-06', 'Zinc supplement'),
+(35, 'Voglibose 0.2mg', 7, 5, 'USV', 'BATCH-035', 86.00, 68, '2027-09-12', 'Post-meal sugar control'),
+(36, 'Losartan 50mg', 8, 6, 'Cipla', 'BATCH-036', 72.00, 112, '2027-12-12', 'Blood pressure medicine'),
+(37, 'Budesonide Nebules', 9, 7, 'AstraZeneca', 'BATCH-037', 310.00, 22, '2027-04-04', 'Respiratory corticosteroid'),
+(38, 'Hydrocortisone Cream', 10, 8, 'Abbott', 'BATCH-038', 96.00, 33, '2027-03-03', 'Skin inflammation cream'),
+(39, 'Tramadol 50mg', 1, 9, 'Intas', 'BATCH-039', 118.00, 9, '2027-06-16', 'Prescription pain medicine'),
+(40, 'Ciprofloxacin 500mg', 2, 10, 'Dr Reddy Labs', 'BATCH-040', 92.00, 7, '2026-08-20', 'Antibiotic tablet'),
+(41, 'Crocin Advance', 3, 1, 'GSK', 'BATCH-041', 30.00, 6, '2027-05-14', 'Fever relief tablet'),
+(42, 'Gelusil Tablets', 4, 2, 'Pfizer', 'BATCH-042', 68.00, 5, '2028-01-15', 'Antacid chewable tablet'),
+(43, 'Chlorpheniramine 4mg', 5, 3, 'Cadila', 'BATCH-043', 20.00, 4, '2027-10-02', 'Cold and allergy tablet'),
+(44, 'Multivitamin Syrup', 6, 4, 'Himalaya', 'BATCH-044', 135.00, 3, '2028-02-01', 'Daily nutrition syrup'),
+(45, 'Human Mixtard Insulin', 7, 5, 'Novo Nordisk', 'BATCH-045', 560.00, 8, '2027-01-18', 'Premixed insulin'),
+(46, 'Clopidogrel 75mg', 8, 6, 'Sanofi', 'BATCH-046', 154.00, 9, '2027-03-30', 'Antiplatelet medicine'),
+(47, 'Theophylline 400mg', 9, 7, 'Zydus', 'BATCH-047', 74.00, 6, '2027-08-08', 'Breathing support tablet'),
+(48, 'Ketoconazole Shampoo', 10, 8, 'Johnson and Johnson', 'BATCH-048', 240.00, 5, '2028-04-11', 'Anti-dandruff medicated shampoo'),
+(49, 'Expired PainClear', 1, 9, 'Legacy Pharma', 'BATCH-049', 40.00, 20, '2025-01-01', 'Expired sample for reports'),
+(50, 'Expired ColdRelief', 9, 10, 'Legacy Pharma', 'BATCH-050', 55.00, 12, '2025-05-01', 'Expired sample for reports');
